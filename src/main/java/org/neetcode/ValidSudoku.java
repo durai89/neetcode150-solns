@@ -1,12 +1,50 @@
 package org.neetcode;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
+import java.util.stream.IntStream;
 
 public class ValidSudoku {
 
-    public boolean isValidSudoku(char[][] board) {
+    public boolean isValidSudokuBruteForce(char[][] board) {
         return isRowValid(board) && isColValid(board) && isGridValid(board);
+    }
+
+    public boolean isValidSudoku(char[][] board) {
+        List<Set<Character>> rows = new ArrayList<>();
+        List<Set<Character>> cols = new ArrayList<>();
+        List<Set<Character>> grid = new ArrayList<>();
+
+        for (int i=0; i < 9; i++) {
+            rows.add(new HashSet<>());
+            cols.add(new HashSet<>());
+            grid.add(new HashSet<>());
+        }
+
+        for (int row = 0; row < 9; row++) {
+            for (int col = 0; col < 9; col++) {
+                if (board[row][col] == '.') {
+                    continue;
+                }
+                if (rows.get(row).contains(board[row][col])) {
+                    return false;
+                }
+                if (cols.get(col).contains(board[row][col])) {
+                    return false;
+                }
+                int gridKey = ((row / 3) * 3)  + (col / 3);
+                if (grid.get(gridKey).contains(board[row][col])) {
+                    return false;
+                }
+
+                rows.get(row).add(board[row][col]);
+                cols.get(col).add(board[row][col]);
+                grid.get(gridKey).add(board[row][col]);
+            }
+        }
+        return true;
     }
 
     private boolean isRowValid(char[][] board) {
