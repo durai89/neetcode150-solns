@@ -1,6 +1,7 @@
 package org.neetcode;
 
 public class TrappingRainWater {
+
     public static int maxArea(int[] heights) {
         int l = 0, r = heights.length - 1;
         int maxVolume = Integer.MIN_VALUE;
